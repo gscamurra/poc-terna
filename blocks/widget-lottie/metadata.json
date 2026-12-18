@@ -1,0 +1,17 @@
+{
+  "variantName": "widget-lottie",
+  "baseBlock": "widget",
+  "canonicalModel": "standalone",
+  "options": [],
+  "visualCharacteristics": {
+    "purpose": "infographic: centered big figure (264,7 TWh) with caption, followed by an animated Lottie illustration (city landscape)",
+    "layout": "single column, centered; animation full container width with the Lottie aspect ratio (1337x516), pause/play toggle bottom-right"
+  },
+  "contentPattern": {
+    "structure": "row 1: figure paragraph (first non-empty paragraph, bold optional) + caption paragraph(s); row 2 (optional): link to a Lottie .json that overrides the bundled blocks/widget-lottie/data/landscape.json. Link text (when not the URL) becomes the animation accessible name; otherwise the animation is decorative"
+  },
+  "usage": "Generazione energia page: total energy produced + landscape animation.",
+  "reuseGuidance": "Self-contained; does not use the generic widget loader. Player: lottie-web 5.12.2 light SVG build from jsDelivr (pinned), loaded lazily near viewport. Supports Lottie JSON without expressions (light build). Plays once when in view (as the source dotlottie-player autoplay without loop), pauses off-screen, rests on the final frame. Respects prefers-reduced-motion (final frame only).",
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.terna.it/it/sistema-elettrico/dati-sistema-elettrico-italiano/generazione-energia"
+}

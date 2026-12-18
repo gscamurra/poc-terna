@@ -1,0 +1,97 @@
+/* cards-stat-icon: values measured from source .ci--wrapper (cardicons-style.css) */
+
+/* source: 48px below the preceding list, 16px above the following note */
+.cards-stat-icon {
+  margin: 48px 0 16px;
+}
+
+.cards-stat-icon ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--color-text-muted);
+}
+
+.cards-stat-icon .cards-stat-icon-card {
+  display: block;
+  box-sizing: border-box;
+  width: 218px;
+  max-width: 100%;
+  margin: 0 auto 32px;
+  padding: 0;
+  text-align: center;
+}
+
+.cards-stat-icon .cards-stat-icon-icon {
+  line-height: 0;
+}
+
+.cards-stat-icon .cards-stat-icon-icon picture {
+  display: block;
+}
+
+/* icons are square: reserve their box before they load (no layout shift) */
+.cards-stat-icon .cards-stat-icon-icon img {
+  display: block;
+  width: 100%;
+  max-width: 100px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin: 0 auto 16px;
+}
+
+.cards-stat-icon .cards-stat-icon-body {
+  margin: 0 auto;
+}
+
+.cards-stat-icon .cards-stat-icon-body p {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+  color: inherit;
+}
+
+.cards-stat-icon .cards-stat-icon-body p.cards-stat-icon-label {
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.cards-stat-icon .cards-stat-icon-body p.cards-stat-icon-value {
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.cards-stat-icon .cards-stat-icon-value strong,
+.cards-stat-icon .cards-stat-icon-value b {
+  font-weight: inherit;
+  color: inherit;
+}
+
+/* source widens the row to 1240px, centered on the page, from 1280px (80em) */
+@media (width >= 1280px) {
+  main > .section > .cards-stat-icon-wrapper {
+    max-width: none;
+    padding: 0;
+  }
+
+  .cards-stat-icon {
+    width: var(--wide-max-width);
+    margin: 48px auto 16px;
+  }
+
+  .cards-stat-icon .cards-stat-icon-card {
+    width: 190px;
+  }
+}

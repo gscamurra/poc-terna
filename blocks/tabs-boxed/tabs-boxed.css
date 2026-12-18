@@ -1,0 +1,233 @@
+/* tabs-boxed: values from terna.it .tabs-component.tabsDesktop (>= 768px)
+   and its .tabsMobile accordion twin (< 768px) */
+
+.tabs-boxed {
+  margin: 24px 0;
+  color: var(--color-text-body);
+}
+
+/* source: 59px between the preceding text block and the tabs at desktop */
+@media (width >= 768px) {
+  .tabs-boxed {
+    margin-top: 59px;
+  }
+}
+
+/* ---------- mobile: accordion ---------- */
+
+.tabs-boxed .tabs-boxed-list {
+  display: none;
+}
+
+.tabs-boxed .tabs-boxed-item {
+  border: 1px solid var(--color-light-blue);
+}
+
+.tabs-boxed .tabs-boxed-item + .tabs-boxed-item {
+  border-top: none;
+}
+
+.tabs-boxed .tabs-boxed-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-brand-blue);
+  font-family: var(--heading-font-family);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: var(--heading-letter-spacing);
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.tabs-boxed .tabs-boxed-toggle-icon {
+  position: relative;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 25px;
+  margin-left: 10px;
+}
+
+.tabs-boxed .tabs-boxed-toggle-icon::before,
+.tabs-boxed .tabs-boxed-toggle-icon::after {
+  content: '';
+  position: absolute;
+  background-color: var(--color-brand-blue);
+}
+
+/* horizontal bar (minus) */
+.tabs-boxed .tabs-boxed-toggle-icon::before {
+  top: 12px;
+  left: 0;
+  width: 20px;
+  height: 1.5px;
+}
+
+/* vertical bar (plus) */
+.tabs-boxed .tabs-boxed-toggle-icon::after {
+  top: 3px;
+  left: 9.25px;
+  width: 1.5px;
+  height: 20px;
+}
+
+.tabs-boxed .tabs-boxed-item.is-open .tabs-boxed-toggle-icon::after {
+  display: none;
+}
+
+.tabs-boxed .tabs-boxed-panel {
+  margin: 16px 0 32px;
+  padding: 0 16px;
+  font-size: 14.4px;
+  line-height: 1.4;
+}
+
+.tabs-boxed .tabs-boxed-item:not(.is-open) .tabs-boxed-panel {
+  display: none;
+}
+
+/* ---------- panel rich text ---------- */
+
+.tabs-boxed .tabs-boxed-panel p {
+  color: var(--color-text-body);
+  font-size: var(--content-font-size);
+  line-height: var(--content-line-height);
+}
+
+.tabs-boxed .tabs-boxed-panel a:any-link {
+  color: var(--link-color);
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+.tabs-boxed .tabs-boxed-panel ul {
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tabs-boxed .tabs-boxed-panel li {
+  position: relative;
+  margin: 16px 0;
+  padding-left: 16px;
+  color: var(--color-text-body);
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+/* source bullet is a 12px Roboto "\25A0" glyph; drawn as its measured 6px
+   square (5px from the top, 1px in) so it does not depend on the font subset */
+.tabs-boxed .tabs-boxed-panel li::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 1px;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-brand-blue);
+}
+
+/* ---------- desktop: boxed tabs ---------- */
+
+@media (width >= 768px) {
+  .tabs-boxed .tabs-boxed-list {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    margin: 0 0 -1px;
+    padding: 0;
+    overflow: auto hidden;
+  }
+
+  .tabs-boxed .tabs-boxed-tab {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    margin: 0;
+    padding: 10.5px 14px;
+    border: 0;
+    border-top: 1px solid var(--color-brand-blue);
+    border-bottom: 1px solid var(--color-brand-blue);
+    border-left: 1px solid var(--color-brand-blue);
+    border-radius: 0;
+    background: var(--color-light-blue);
+    color: var(--color-brand-blue);
+    font-family: var(--body-font-family);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.48px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .tabs-boxed .tabs-boxed-tab:last-child {
+    border-right: 1px solid var(--color-brand-blue);
+  }
+
+  .tabs-boxed .tabs-boxed-tab:hover {
+    color: #152f5d;
+  }
+
+  .tabs-boxed .tabs-boxed-tab[aria-selected='true'] {
+    border-bottom-color: var(--color-white);
+    background: var(--color-white);
+  }
+
+  /* source ring: 2px #152f5d, 6px radius, offset -4px on the inner link */
+  .tabs-boxed .tabs-boxed-tab:focus-visible {
+    outline: none;
+  }
+
+  .tabs-boxed .tabs-boxed-tab:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border: 2px solid #152f5d;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+
+  .tabs-boxed .tabs-boxed-panels {
+    padding: 32px 24px;
+    border: 1px solid var(--color-brand-blue);
+  }
+
+  .tabs-boxed .tabs-boxed-item,
+  .tabs-boxed .tabs-boxed-item + .tabs-boxed-item {
+    border: 0;
+  }
+
+  .tabs-boxed .tabs-boxed-toggle {
+    display: none;
+  }
+
+  .tabs-boxed .tabs-boxed-item:not(.is-selected) {
+    display: none;
+  }
+
+  .tabs-boxed .tabs-boxed-item.is-selected .tabs-boxed-panel {
+    display: block;
+    margin: 16px 0;
+    padding: 0;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .tabs-boxed .tabs-boxed-panel li {
+    font-size: 16px;
+  }
+}

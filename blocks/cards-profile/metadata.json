@@ -1,0 +1,17 @@
+{
+  "variantName": "cards-profile",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "options": [],
+  "visualCharacteristics": {
+    "purpose": "grid of people profile cards (portrait, uppercase bold name, role, link to CV page)",
+    "layout": "centered flex grid, up to 4 per row, last row centered; 2 per row on tablet, 1 on mobile"
+  },
+  "contentPattern": {
+    "structure": "one row per person: cell 1 portrait image; cell 2 name (first paragraph), role paragraph, link to the CV/detail page"
+  },
+  "usage": "Board of directors, management team, committee members.",
+  "reuseGuidance": "Reuse for any people/profile grid linking to a detail page. Rows with fewer cards (e.g. first row of 2) are achieved by splitting into separate blocks.",
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.terna.it/it/Governance/consiglio-amministrazione"
+}

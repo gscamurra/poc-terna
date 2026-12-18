@@ -1,0 +1,26 @@
+{
+  "variantName": "table-grouped-head",
+  "baseBlock": "table",
+  "canonicalModel": "standalone",
+  "options": [
+    {
+      "class": "head-1",
+      "label": "Single header row"
+    },
+    {
+      "class": "head-3",
+      "label": "Three header rows (caption + group + sub-header)"
+    }
+  ],
+  "visualCharacteristics": {
+    "purpose": "dense data table with a grouped header row spanning columns plus a sub-header row",
+    "layout": "small type, header cells, thin row rules; horizontally scrollable on narrow screens"
+  },
+  "contentPattern": {
+    "structure": "first 2 rows are header rows by default (group row + sub-header row; option head-1/head-3 changes the count). In header rows leave cells empty after a group label to span it across those columns; leading empty cells stay blank. Each subsequent row is a data row"
+  },
+  "usage": "Board structure table, endo-board committees tables.",
+  "reuseGuidance": "Reuse for any data table needing colspan-style grouped headers. Wide tables scroll horizontally rather than being split.",
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.terna.it/it/Governance/consiglio-amministrazione"
+}

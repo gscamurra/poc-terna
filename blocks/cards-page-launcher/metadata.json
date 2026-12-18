@@ -1,0 +1,17 @@
+{
+  "variantName": "cards-page-launcher",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "options": [],
+  "visualCharacteristics": {
+    "purpose": "page launcher: linked cards pointing to related pages ('Per approfondire')",
+    "layout": "Horizontally scrollable strip with scroll-snap and previous/next chevron buttons (hidden when nothing to scroll): 1 card in view, 2 from 640px, 3 from 768px, 4 from 1024px. Each card is one link: Terna mark strip, 115px image band with uppercase Oswald title overlaid, excerpt with gradient left accent bar (clamped to 4 lines), arrow at the bottom; hover scales the card 1.07 with a light shadow and darkens the text"
+  },
+  "contentPattern": {
+    "structure": "one row per card: cell 1 image; cell 2 title (bold text, heading or first paragraph), excerpt paragraph, link to the related page (link text used as accessible label, rendered as an arrow)"
+  },
+  "usage": "'Per approfondire' related-page launchers at the end of content pages (e.g. Progetti e territorio).",
+  "reuseGuidance": "Reuse for any row of 2-4 linked teaser cards to other pages. For people/profile grids use cards-profile.",
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.terna.it/it/progetti-territorio/progetti-incontri-territorio"
+}

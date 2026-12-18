@@ -1,0 +1,17 @@
+{
+  "variantName": "hero-prefooter",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "options": [],
+  "visualCharacteristics": {
+    "purpose": "full-width pre-footer photo banner with white tagline overlaid",
+    "layout": "edge-to-edge image (object-fit cover), min-height 240px mobile / 400px desktop; tagline left-aligned within the content width, vertically centered"
+  },
+  "contentPattern": {
+    "structure": "row 1: background image; row 2: tagline paragraph (source div.prefooter-text, not a heading), optional heading/CTA"
+  },
+  "usage": "Pre-footer banner on Terna content pages ('Facciamo in modo che l'energia prodotta in Italia arrivi proprio a tutti.').",
+  "reuseGuidance": "Reuse for the shared pre-footer banner on every page that has it; consider authoring it once as a fragment. Image is lazy-loaded (below the fold).",
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.terna.it/it/sistema-elettrico/dati-sistema-elettrico-italiano/generazione-energia"
+}

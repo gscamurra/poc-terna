@@ -1,0 +1,25 @@
+{
+  "variantName": "accordion-section-nav",
+  "baseBlock": "accordion",
+  "canonicalModel": "standalone",
+  "options": [],
+  "visualCharacteristics": {
+    "purpose": "collapsible section navigation bar (\"Visita le altre pagine di questa sezione\") linking to sibling pages grouped by sub-section",
+    "layout": "full-width bar with uppercase toggle and chevron; expands to uppercase group labels each opening a list of links"
+  },
+  "contentPattern": {
+    "structure": "optional first row with one cell = toggle title (e.g. 'Visita le altre pagine di questa sezione'); then one row per group: cell 1 group label, cell 2 bulleted list of links"
+  },
+  "usage": {
+    "description": "Section navigation shared by pages in the same site section (e.g. Governance). Good fragment candidate.",
+    "pagesUsing": [
+      "/it/Governance/consiglio-amministrazione",
+      "/it/sistema-elettrico/dati-sistema-elettrico-italiano/generazione-energia"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-17"
+  },
+  "reuseGuidance": "Reuse for any collapsible 'other pages in this section' navigation with grouped link lists. For generic FAQ-style accordions use a plain accordion block.",
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.terna.it/it/Governance/consiglio-amministrazione"
+}

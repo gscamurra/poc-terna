@@ -1,0 +1,85 @@
+/*
+ * Terna brand tokens (extracted from https://www.terna.it/ computed styles).
+ * Header and footer keep their own block-scoped tokens; values here only
+ * feed main content, sections and blocks.
+ */
+
+:root {
+  /* brand palette */
+  --color-brand-blue: #295eb9;
+  --color-brand-blue-95: rgb(41 94 185 / 95%);
+  --color-light-blue: #d4dff1;
+  --color-text-body: #2f2f2f;
+  --color-text-muted: #444;
+  --color-white: #fff;
+
+  /* colors (boilerplate names) */
+  --background-color: white;
+  --light-color: var(--color-light-blue);
+  --dark-color: #505050;
+  --text-color: #131313;
+  --link-color: var(--color-brand-blue);
+  --link-hover-color: var(--color-brand-blue);
+
+  /* fonts */
+  --body-font-family: roboto, roboto-fallback, sans-serif;
+  --heading-font-family: oswald, oswald-fallback, sans-serif;
+
+  /* main content typography */
+  --content-font-size: 14px;
+  --content-line-height: 1.6;
+  --lead-font-size: 16px;
+  --lead-line-height: 1.6;
+  --note-font-size: 12px;
+  --note-line-height: 18px;
+
+  /* body sizes (boilerplate scale, used by header/footer inheritance) */
+  --body-font-size-m: 22px;
+  --body-font-size-s: 19px;
+  --body-font-size-xs: 17px;
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 18px;
+  --heading-font-size-xl: 24px;
+  --heading-font-size-l: 20px;
+  --heading-font-size-m: 16px;
+  --heading-font-size-s: 16px;
+  --heading-font-size-xs: 14px;
+  --heading-letter-spacing: 1.6px;
+
+  /* layout */
+  --content-max-width: 910px;
+  --title-max-width: 1100px;
+  --wide-max-width: 1240px;
+  --section-padding-x: 16px;
+  --title-band-height: 250px;
+
+  /* nav height (header block is fixed at 80px) */
+  --nav-height: 80px;
+}
+
+@media (width >= 768px) {
+  :root {
+    --content-font-size: 16px;
+    --content-line-height: 1.8;
+    --lead-font-size: 20px;
+    --section-padding-x: 24px;
+    --heading-font-size-xxl: 36px;
+    --title-band-height: 270px;
+  }
+}
+
+@media (width >= 900px) {
+  :root {
+    /* body sizes (boilerplate scale, used by header/footer inheritance) */
+    --body-font-size-m: 18px;
+    --body-font-size-s: 16px;
+    --body-font-size-xs: 14px;
+  }
+}
+
+@media (width >= 1024px) {
+  :root {
+    --lead-font-size: 22px;
+  }
+}

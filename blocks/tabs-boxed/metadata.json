@@ -1,0 +1,17 @@
+{
+  "variantName": "tabs-boxed",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "options": [],
+  "visualCharacteristics": {
+    "purpose": "tabbed content with boxed tab labels",
+    "layout": "boxed labels in a row, active tab joined to a bordered panel; labels stack vertically above the panel on mobile"
+  },
+  "contentPattern": {
+    "structure": "one row per tab: cell 1 tab label; cell 2 panel content (paragraphs, bold subheadings, lists, links)"
+  },
+  "usage": "Switching between related rich-text panels, e.g. board meetings vs remuneration.",
+  "reuseGuidance": "Reuse for any boxed tab component; panel content is free rich text.",
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.terna.it/it/Governance/consiglio-amministrazione"
+}

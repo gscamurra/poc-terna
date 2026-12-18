@@ -1,0 +1,17 @@
+{
+  "variantName": "cards-stat-icon",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "options": [],
+  "visualCharacteristics": {
+    "purpose": "row of key figures with icons (energy production by source: icon, uppercase source label, big value, caption)",
+    "layout": "desktop (>=900px): all figures in a single row, equal width, centered text; mobile/tablet: figures stacked vertically"
+  },
+  "contentPattern": {
+    "structure": "one row per figure: cell 1 icon image; cell 2 label paragraph (e.g. TERMOELETTRICO), value paragraph (e.g. 162,6 TWh, bold optional), caption paragraph (e.g. produzione annua). Values are paragraphs, not headings"
+  },
+  "usage": "Generazione energia page: yearly production per source (Termoelettrico, Fotovoltaico, Idroelettrico, Eolico, Geotermoelettrico).",
+  "reuseGuidance": "Reuse for any icon + figure KPI strip. Designed for up to ~5-6 figures in one desktop row; for more, split into multiple blocks. If a value paragraph is bold it is used as the value, otherwise the middle paragraph is.",
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.terna.it/it/sistema-elettrico/dati-sistema-elettrico-italiano/generazione-energia"
+}

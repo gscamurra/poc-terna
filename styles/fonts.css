@@ -1,4 +1,8 @@
 /* stylelint-disable max-line-length */
+
+/* Oswald (headings) and the Roboto weights not self-hosted below (300, italics), from Google Fonts as on terna.it */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:ital,wght@0,300;1,400;1,500&display=swap');
+
 @font-face {
   font-family: roboto-condensed;
   font-style: normal;

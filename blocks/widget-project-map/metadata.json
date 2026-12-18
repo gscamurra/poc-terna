@@ -1,0 +1,17 @@
+{
+  "variantName": "widget-project-map",
+  "baseBlock": "widget",
+  "canonicalModel": "standalone",
+  "options": [],
+  "visualCharacteristics": {
+    "purpose": "interactive 'Mappa dei progetti e degli incontri territoriali': filters, collapsible project list and SVG map of Italy with project pins (replaces the terna.it map-v2 Vue app)",
+    "layout": "desktop: 480px tinted (#f3f6fb) list panel ('Esplora la mappa', search, Regione/Città selects, accordion list) beside the map with +/−/Adatta/Centra controls; mobile: 'Lista'/'Mappa' tabs toggle the two panels"
+  },
+  "contentPattern": {
+    "structure": "optional single cell with a link to a projects JSON (terna.it map-v2 projects.json shape: projects[].name/title/abstract/description/url {it,en}, locations[].region/city {it,en}, regionSlug, citySlug, coordinates {x,y} in map artwork space). Empty block uses the bundled blocks/widget-project-map/data/projects.json. Labels from data/text-conf.json"
+  },
+  "usage": "Progetti e incontri sul territorio page (project map).",
+  "reuseGuidance": "Self-contained; does not use the generic widget loader or external map libraries. Update data/projects.json (or author a link to another JSON with the same shape) to change projects. Pins use the artwork coordinates (coordinates.x/y) of italy.svg, not lat/lng.",
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.terna.it/it/progetti-territorio/progetti-incontri-territorio"
+}
