@@ -1,0 +1,190 @@
+/*
+ * accordion-section-nav
+ * Source: terna.it #menuComprend (Portals/0/Resources/navigazione/navigazione.css).
+ * The source hides this bar below 992px (#menuComprend { display: none } +
+ * @media (min-width: 992px) { display: revert }), so the wrapper does the same.
+ */
+
+main .section .accordion-section-nav-wrapper {
+  display: none;
+}
+
+@media (width >= 992px) {
+  /* source leaves 41px between the bar and the following content */
+  main .section .accordion-section-nav-wrapper {
+    display: block;
+    margin-bottom: 41px;
+  }
+}
+
+main .accordion-section-nav {
+  border: 1px solid var(--color-light-blue);
+  color: var(--color-text-muted);
+  font-family: var(--body-font-family);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.accordion-section-nav summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.accordion-section-nav summary::-webkit-details-marker {
+  display: none;
+}
+
+/* bar header: title + plus/minus toggle (toggle glyph is the summary's ::after,
+   pinned to the bar's right edge so the focus ring hugs the title like the source link) */
+.accordion-section-nav .accordion-section-nav-toggle {
+  position: relative;
+  display: flow-root;
+}
+
+.accordion-section-nav .accordion-section-nav-title {
+  width: fit-content;
+  margin: 11.7px 56px 11.7px 16px;
+  border-radius: 3px;
+  font-family: var(--heading-font-family);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: var(--heading-letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-brand-blue);
+  outline-width: 0;
+  transition: box-shadow 0.3s ease, outline 0.3s ease;
+}
+
+main .accordion-section-nav .accordion-section-nav-title-text {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.accordion-section-nav .accordion-section-nav-title::after {
+  content: '\002B' / '';
+  position: absolute;
+  top: 5px;
+  right: 16px;
+  font-family: sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: normal;
+  color: var(--color-brand-blue);
+}
+
+.accordion-section-nav .accordion-section-nav-toggle[open] > .accordion-section-nav-title::after {
+  content: '\2212' / '';
+}
+
+/* groups list */
+.accordion-section-nav .accordion-section-nav-groups {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-left: 11px;
+  padding: 16px 0 32px;
+}
+
+.accordion-section-nav .accordion-section-nav-group-label {
+  display: block;
+  width: fit-content;
+  min-height: 21px;
+  margin-left: 5px;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
+  text-transform: uppercase;
+  color: #2e5fb8;
+  outline-width: 0;
+  transition: box-shadow 0.3s ease, outline 0.3s ease;
+}
+
+.accordion-section-nav .accordion-section-nav-group-label::before {
+  content: '\002B' / '';
+  position: relative;
+  top: 2px;
+  display: inline-block;
+  width: 20px;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 18px;
+  color: #2e5fb8;
+}
+
+.accordion-section-nav .accordion-section-nav-group[open] > .accordion-section-nav-group-label::before {
+  content: '\2212' / '';
+}
+
+main .accordion-section-nav .accordion-section-nav-group-label-text {
+  display: inline;
+  margin: 0;
+}
+
+/* group body: landing page link, then indented sub-pages */
+.accordion-section-nav .accordion-section-nav-group-body {
+  margin: 6px 0 0 25px;
+}
+
+.accordion-section-nav .accordion-section-nav-group-body ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.accordion-section-nav .accordion-section-nav-group-body li {
+  margin: 6px 0 0 18px;
+  line-height: 18px;
+}
+
+.accordion-section-nav .accordion-section-nav-group-body li:first-child {
+  margin: 0;
+}
+
+main .accordion-section-nav a:any-link {
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #2e5fb8;
+  text-decoration: none;
+  outline-width: 0;
+  transition: box-shadow 0.3s ease, outline 0.3s ease;
+}
+
+/* hover: underline, colour unchanged */
+main .accordion-section-nav a:hover {
+  color: #2e5fb8;
+  text-decoration: underline;
+}
+
+/* focus ring (source: outline 2px #dfdfdf offset 4px + white/blue box-shadow, 0.3s ease) */
+main .accordion-section-nav a:focus-visible {
+  outline: 2px solid #dfdfdf;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--color-brand-blue);
+}
+
+/* current page */
+main .accordion-section-nav a[aria-current='page']:any-link {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* group landing page link */
+main .accordion-section-nav li:first-child a:any-link {
+  font-weight: 700;
+}
+
+.accordion-section-nav summary:hover {
+  text-decoration: underline;
+}
+
+.accordion-section-nav summary:focus-visible {
+  outline: 2px solid #dfdfdf;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--color-brand-blue);
+}

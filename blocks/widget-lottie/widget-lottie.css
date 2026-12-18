@@ -1,0 +1,129 @@
+/* full-bleed infographic (source .ica--wrapper: width 100vw, no side padding) */
+main > .section > .widget-lottie-wrapper {
+  max-width: none;
+  margin-inline: 0;
+  padding: 0;
+}
+
+/* source: 48px terna-spacing + 16px paragraph margin above and below */
+.widget-lottie {
+  margin: 64px 0;
+}
+
+.widget-lottie .widget-lottie-stat {
+  /* bottom: source empty spacer section (16px margin) before the player */
+  padding: 0 15px 16px;
+  text-align: center;
+}
+
+.widget-lottie .widget-lottie-stat p {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.widget-lottie .widget-lottie-stat .widget-lottie-value {
+  margin-bottom: 14px;
+  color: var(--color-brand-blue);
+  font-size: 40px;
+  line-height: 1.2;
+  letter-spacing: var(--heading-letter-spacing);
+}
+
+.widget-lottie .widget-lottie-value strong {
+  font-weight: inherit;
+}
+
+.widget-lottie .widget-lottie-stat .widget-lottie-caption {
+  margin-bottom: 16px;
+  color: var(--color-text-body);
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.widget-lottie .widget-lottie-animation {
+  position: relative;
+  width: 100%;
+}
+
+.widget-lottie .widget-lottie-stage {
+  width: 100%;
+  aspect-ratio: 1337 / 516;
+}
+
+.widget-lottie .widget-lottie-stage svg {
+  display: block;
+}
+
+.widget-lottie .widget-lottie-toggle {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid currentcolor;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 85%);
+  color: var(--color-brand-blue);
+  cursor: pointer;
+}
+
+.widget-lottie .widget-lottie-toggle[hidden] {
+  display: none;
+}
+
+/* pause icon (two bars) */
+.widget-lottie .widget-lottie-toggle::before,
+.widget-lottie .widget-lottie-toggle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 14px;
+  background: currentcolor;
+  transform: translateY(-50%);
+}
+
+.widget-lottie .widget-lottie-toggle::before {
+  left: calc(50% - 6px);
+}
+
+.widget-lottie .widget-lottie-toggle::after {
+  left: calc(50% + 2px);
+}
+
+/* play icon (triangle) */
+.widget-lottie .widget-lottie-toggle[data-state='paused']::before {
+  left: calc(50% - 4px);
+  width: 0;
+  height: 0;
+  background: none;
+  border-style: solid;
+  border-width: 8px 0 8px 13px;
+  border-color: transparent transparent transparent currentcolor;
+}
+
+.widget-lottie .widget-lottie-toggle[data-state='paused']::after {
+  display: none;
+}
+
+.widget-lottie .widget-lottie-toggle:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
+@media (width >= 768px) {
+  .widget-lottie .widget-lottie-stat .widget-lottie-value {
+    font-size: 48px;
+  }
+}
+
+@media (width >= 1024px) {
+  .widget-lottie .widget-lottie-animation {
+    width: calc(100% - 4rem);
+    margin-inline: auto;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "variantName": "cards-link-box",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "options": [],
+  "visualCharacteristics": {
+    "purpose": "solid blue (#295eb9) clickable link box to an external data portal (DATI.TERNA)",
+    "layout": "centered box ~424px wide, white uppercase bold title, short text, link with trailing right arrow; whole box clickable; multiple boxes wrap centered"
+  },
+  "contentPattern": {
+    "structure": "one row per box: optional empty image cell (ignored when empty); text cell with title paragraph (or heading), optional text paragraph(s), link paragraph. Arrow icon added automatically (an image inside the link is used instead if authored)"
+  },
+  "usage": "Generazione energia page: link to https://dati.terna.it/generazione.",
+  "reuseGuidance": "Reuse for Dati.Terna-style call-out boxes on other data pages. Box color can be overridden with --cards-link-box-background / --cards-link-box-color.",
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.terna.it/it/sistema-elettrico/dati-sistema-elettrico-italiano/generazione-energia"
+}

@@ -1,0 +1,156 @@
+/* table-grouped-head — source: terna.it .cda-cont (default) and .cc-tbc-cont (head-3) */
+
+.table-grouped-head {
+  margin-bottom: 20px;
+}
+
+/* the table keeps its natural width; this wrapper scrolls instead of the page */
+.table-grouped-head .table-grouped-head-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.table-grouped-head table {
+  width: 100%;
+  min-width: var(--content-max-width);
+  border-collapse: collapse;
+  font-family: var(--body-font-family);
+  font-size: 10px;
+  font-weight: 300;
+  line-height: 12px;
+  color: #666;
+}
+
+.table-grouped-head tr {
+  border-bottom: 1px solid #2e5fb8;
+}
+
+.table-grouped-head thead {
+  font-size: 11px;
+  color: #2e5fb8;
+}
+
+.table-grouped-head th,
+.table-grouped-head td {
+  padding: 5px 1px;
+  font-weight: inherit;
+  text-align: left;
+  vertical-align: baseline;
+  overflow-wrap: break-word;
+}
+
+/* head-3 variant: centred cells, 2px side padding */
+.table-grouped-head.head-3 th,
+.table-grouped-head.head-3 td {
+  padding: 5px 2px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* table title ("C.d.A.", "Comitati endo-consiliari"): a real <caption>, drawn like a header row */
+.table-grouped-head caption.table-grouped-head-caption {
+  box-sizing: border-box;
+  height: 25px;
+  padding: 5px 1px;
+  border-bottom: 1px solid #2e5fb8;
+  font-size: 11px;
+  font-weight: 300;
+  line-height: 12px;
+  color: #2e5fb8;
+  text-align: left;
+  vertical-align: bottom;
+  caption-side: top;
+}
+
+.table-grouped-head.head-3 caption.table-grouped-head-caption {
+  padding: 5px 2px;
+}
+
+.table-grouped-head:not(.head-3) caption.table-grouped-head-caption {
+  display: table-caption;
+  padding-top: 12px;
+  color: var(--color-brand-blue);
+}
+
+/* caption row kept as a header row (when it is not the table's first row) */
+.table-grouped-head thead .table-grouped-head-caption th {
+  height: 25px;
+  font-weight: 300;
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.table-grouped-head:not(.head-3) thead .table-grouped-head-caption th {
+  color: var(--color-brand-blue);
+}
+
+/* head-3 variant: committee group row + bold sub-header */
+.table-grouped-head.head-3 thead .table-grouped-head-group th {
+  height: 52px;
+  font-weight: 700;
+}
+
+.table-grouped-head.head-3 thead tr:last-child th {
+  height: 20px;
+  font-weight: 700;
+  vertical-align: bottom;
+}
+
+/* default variant: rotated column labels */
+.table-grouped-head:not(.head-3) thead tr:last-child th {
+  height: 150px;
+  padding: 15px 1px 5px;
+  vertical-align: bottom;
+}
+
+.table-grouped-head:not(.head-3) thead tr:last-child th > span {
+  display: inline-block;
+  max-height: 140px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: start;
+}
+
+/* column widths (source: 102/109px of 910; committees 19% / 12% / equal data columns) */
+.table-grouped-head:not(.head-3) thead tr:last-child th:first-child {
+  width: 11.2%;
+}
+
+.table-grouped-head:not(.head-3) thead tr:last-child th:nth-child(2) {
+  width: 12%;
+}
+
+.table-grouped-head.head-3 thead tr:last-child th:first-child {
+  width: 19%;
+}
+
+.table-grouped-head.head-3 thead tr:last-child th:nth-child(2) {
+  width: 12%;
+}
+
+.table-grouped-head.head-3 thead tr:last-child th:nth-child(n + 3) {
+  width: 8.6%;
+}
+
+/* body: role column (blue, uppercase) and name column */
+.table-grouped-head:not(.head-3) tbody td:first-child {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--color-brand-blue);
+}
+
+.table-grouped-head:not(.head-3) tbody td:nth-child(2) {
+  font-size: 11px;
+  color: #333;
+}
+
+.table-grouped-head.head-3 tbody td:first-child {
+  font-size: 9px;
+  text-align: left;
+  text-transform: uppercase;
+  color: #2e5fb8;
+}
+
+.table-grouped-head.head-3 tbody td:nth-child(2) {
+  text-align: left;
+}

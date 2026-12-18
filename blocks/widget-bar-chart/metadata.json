@@ -1,0 +1,17 @@
+{
+  "variantName": "widget-bar-chart",
+  "baseBlock": "widget",
+  "canonicalModel": "standalone",
+  "options": [],
+  "visualCharacteristics": {
+    "purpose": "horizontal grouped bar chart rendered from authored tabular data (replaces amCharts 4 charts), with optional side value column and legend",
+    "layout": "category label at left, one bar per series per category with value label, optional side column (e.g. 'Durata media (min)') at right, legend below"
+  },
+  "contentPattern": {
+    "structure": "row 1 header: category label | series names... | optional side column label repeated once per series (identical labels, e.g. 'Durata media (min)' | 'Durata media (min)'); rows 2+: category (year) | one numeric value per series (decimal comma allowed) | one side value per series"
+  },
+  "usage": "Numeric comparisons by year (Terna vs benchmark), e.g. number of meetings and average duration.",
+  "reuseGuidance": "Reuse for any small horizontal grouped bar chart; no external chart library is loaded. Up to 4 series have predefined colour hooks (--widget-bar-chart-series-N). Self-contained; does not use the generic widget loader.",
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.terna.it/it/Governance/consiglio-amministrazione"
+}

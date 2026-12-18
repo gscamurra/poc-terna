@@ -1,0 +1,83 @@
+/* full-bleed pre-footer banner: neutralise the global section box */
+main > .section.hero-prefooter-container {
+  padding: 0;
+}
+
+main > .section > .hero-prefooter-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.hero-prefooter {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-prefooter .hero-prefooter-image {
+  line-height: 0;
+}
+
+.hero-prefooter .hero-prefooter-image picture {
+  display: block;
+}
+
+.hero-prefooter .hero-prefooter-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 180px;
+  max-height: 488px;
+  object-fit: cover;
+}
+
+.hero-prefooter .hero-prefooter-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60%;
+  margin: 0 auto;
+  transform: translate(-50%, -50%);
+  font-family: var(--body-font-family);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+  color: var(--color-white);
+}
+
+.hero-prefooter .hero-prefooter-content p,
+.hero-prefooter .hero-prefooter-content h1,
+.hero-prefooter .hero-prefooter-content h2,
+.hero-prefooter .hero-prefooter-content h3,
+.hero-prefooter .hero-prefooter-content h4 {
+  margin: 0;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: inherit;
+}
+
+@media (width >= 768px) {
+  .hero-prefooter .hero-prefooter-content {
+    left: 96px;
+    width: 50%;
+    transform: translate(0, -50%);
+    font-size: 28px;
+    line-height: 38px;
+  }
+}
+
+@media (width >= 1024px) {
+  .hero-prefooter .hero-prefooter-content {
+    left: 128px;
+    font-size: 32px;
+    line-height: 42px;
+  }
+}
+
+@media (width >= 1280px) {
+  .hero-prefooter .hero-prefooter-content {
+    width: 40%;
+    font-size: 36px;
+    line-height: 48px;
+  }
+}

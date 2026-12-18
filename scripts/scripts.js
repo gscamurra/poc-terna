@@ -10,6 +10,9 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  readBlockConfig,
+  toClassName,
+  toCamelCase,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -143,6 +146,93 @@ function decorateButtons(main) {
 }
 
 /**
+ * Applies section-metadata tables to their section and removes them.
+ * This aem.js build does not process section metadata itself, so without this
+ * the table is loaded as a (non-existent) block and the section style is lost.
+ * `style` values become section classes; other keys become data attributes.
+ * @param {Element} main The main element
+ */
+function decorateSectionMetadata(main) {
+  main.querySelectorAll(':scope > div.section div.section-metadata').forEach((meta) => {
+    const section = meta.closest('div.section');
+    const config = readBlockConfig(meta);
+    Object.entries(config).forEach(([key, value]) => {
+      if (key === 'style') {
+        `${value}`.split(',')
+          .map((style) => toClassName(style.trim()))
+          .filter(Boolean)
+          .forEach((style) => section.classList.add(style));
+      } else {
+        section.dataset[toCamelCase(key)] = value;
+      }
+    });
+    const wrapper = meta.parentElement;
+    meta.remove();
+    if (wrapper !== section && !wrapper.children.length) wrapper.remove();
+  });
+}
+
+/**
+ * Marks footnote / legend paragraphs that directly follow a data table or chart
+ * (source: terna.it p.note and .legenda-contenitore) so they render as small notes.
+ * "Legenda" / "Note" labels become note titles; legend entries get a bold term.
+ * @param {Element} main The main element
+ */
+function decorateNotes(main) {
+  const NOTE_TITLES = ['legenda', 'note'];
+  main.querySelectorAll('.default-content-wrapper').forEach((wrapper) => {
+    const prev = wrapper.previousElementSibling;
+    if (!prev || !prev.matches('.table-grouped-head-wrapper, .widget-bar-chart-wrapper')) return;
+    let inLegend = false;
+    [...wrapper.children].every((el) => {
+      if (el.tagName !== 'P') return false;
+      el.classList.add('note');
+      const text = el.textContent.trim();
+      const title = text.toLowerCase();
+      if (NOTE_TITLES.includes(title)) {
+        el.classList.add('note-title');
+        inLegend = title === 'legenda';
+        return true;
+      }
+      const first = el.firstChild;
+      const colon = first && first.nodeType === Node.TEXT_NODE ? first.textContent.indexOf(':') : -1;
+      if (inLegend && colon > 0 && colon < 40) {
+        const term = document.createElement('span');
+        term.className = 'note-term';
+        term.textContent = first.textContent.slice(0, colon + 1);
+        first.textContent = first.textContent.slice(colon + 1);
+        el.prepend(term);
+      }
+      return true;
+    });
+  });
+}
+
+/**
+ * Tags default-content elements by their published sibling context, so spacing rules do not
+ * depend on sibling adjacency (which the DA quick-edit canvas breaks by wrapping each element).
+ * @param {Element} main The main element
+ */
+function decorateContentSpacing(main) {
+  main.querySelectorAll('.default-content-wrapper').forEach((wrapper) => {
+    const children = [...wrapper.children];
+    children.forEach((el, i) => {
+      const prev = children[i - 1];
+      const next = children[i + 1];
+      if (el.tagName === 'H2' && prev && prev.tagName === 'P') {
+        el.classList.add(prev.matches('.note') ? 'after-note' : 'after-text');
+      }
+      if (el.matches('p.note') && next && !next.matches('.note')) {
+        el.classList.add('note-group-end');
+      }
+    });
+  });
+  const lead = main.querySelector('.section.light-blue + .section > .default-content-wrapper:first-child > p:first-child');
+  const afterLead = lead && lead.nextElementSibling;
+  if (afterLead && afterLead.tagName === 'P') afterLead.classList.add('after-lead');
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -151,8 +241,11 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  decorateSectionMetadata(main);
   decorateBlocks(main);
   decorateButtons(main);
+  decorateNotes(main);
+  decorateContentSpacing(main);
 }
 
 /**

@@ -1,0 +1,227 @@
+/* cards-page-launcher: values measured on terna.it .pageLauncher-container */
+.cards-page-launcher {
+  --cards-page-launcher-accent: var(--color-brand-blue);
+  --cards-page-launcher-hover: #222;
+  --cards-page-launcher-per-view: 1;
+
+  position: relative;
+}
+
+/* carousel strip (Swiper on the source): 1 / 2 / 3 / 4 cards in view */
+.cards-page-launcher .cards-page-launcher-list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cards-page-launcher .cards-page-launcher-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* slot: the card is inset 14px on every side */
+.cards-page-launcher .cards-page-launcher-card {
+  display: flex;
+  flex: 0 0 calc(100% / var(--cards-page-launcher-per-view) - 28px);
+  min-width: 0;
+  margin: 14px;
+  scroll-snap-align: start;
+  scroll-margin-inline: 14px;
+}
+
+/* the card is one link, as on the source */
+main .cards-page-launcher .cards-page-launcher-cta {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 283px;
+  border: 1px solid var(--color-light-blue);
+  background-color: var(--color-white);
+  color: var(--cards-page-launcher-accent);
+  text-decoration: none;
+  transition: color 0.5s, box-shadow 0.5s;
+}
+
+main .cards-page-launcher a.cards-page-launcher-cta:hover {
+  color: var(--cards-page-launcher-hover);
+  text-decoration: none;
+  box-shadow: rgb(0 0 0 / 40%) 0 0 3px 0;
+  transform: scale(1.07);
+  transition: color 0.3s ease, box-shadow 0.3s ease;
+}
+
+main .cards-page-launcher a.cards-page-launcher-cta:focus-visible {
+  outline: none;
+  color: var(--cards-page-launcher-hover);
+  box-shadow: rgb(255 255 255) 0 0 0 2px, var(--cards-page-launcher-accent) 0 0 0 4px;
+  transition: color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Terna mark strip above the image */
+.cards-page-launcher .cards-page-launcher-cta::before {
+  content: '';
+  flex: 0 0 auto;
+  height: 33.6px;
+  background: url('./terna-mark.svg') no-repeat 16px 7.2px / 20px 20px;
+}
+
+/* image band with the overlaid title */
+.cards-page-launcher .cards-page-launcher-image {
+  position: relative;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  height: 115px;
+  padding: 11.2px 16px;
+  background-color: var(--color-light-blue);
+}
+
+.cards-page-launcher .cards-page-launcher-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+main .cards-page-launcher p.cards-page-launcher-title {
+  position: absolute;
+  top: 11.2px;
+  right: 0;
+  left: 16px;
+  display: -webkit-box;
+  max-height: 86.4px;
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-white);
+  font-family: var(--heading-font-family);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 21.6px;
+  letter-spacing: var(--heading-letter-spacing);
+  text-transform: uppercase;
+  text-shadow: rgb(0 0 0) 1px 1px 3px;
+  overflow-wrap: break-word;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+/* excerpt with the gradient accent bar on its left */
+.cards-page-launcher .cards-page-launcher-body {
+  display: flex;
+  flex: 0 0 auto;
+  padding: 11.2px 16px 8px;
+}
+
+.cards-page-launcher .cards-page-launcher-body::before {
+  content: '';
+  flex: 0 0 2px;
+  margin: 4.8px 8px 0 0;
+  background-image: linear-gradient(var(--cards-page-launcher-accent) 0, var(--color-white));
+}
+
+main .cards-page-launcher p.cards-page-launcher-excerpt {
+  display: -webkit-box;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: inherit;
+  font-size: 16px;
+  line-height: 19.2px;
+  letter-spacing: 0.48px;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+/* arrow: 20px long-arrow glyph, 16px from the left, its 20px box 8px above the bottom */
+.cards-page-launcher .cards-page-launcher-arrow {
+  position: absolute;
+  bottom: 15px;
+  left: 16px;
+  width: 20px;
+  height: 7px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cg fill='none' stroke='%23000'%3E%3Cpath d='M0 3.5h19.4'/%3E%3Cpath d='M16.6.6l2.9 2.9-2.9 2.9' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* previous / next buttons (Swiper default chevron), hidden while disabled */
+.cards-page-launcher .cards-page-launcher-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 10;
+  width: 60px;
+  height: 70px;
+  margin: -22px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent no-repeat 50% 50% / 27px 44px;
+  cursor: pointer;
+}
+
+.cards-page-launcher .cards-page-launcher-prev {
+  left: -16px;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 44'%3E%3Cpath d='M0 22L22 0l2.1 2.1L4.2 22l19.9 19.9L22 44 0 22z' fill='%23007aff'/%3E%3C/svg%3E");
+}
+
+.cards-page-launcher .cards-page-launcher-next {
+  right: -16px;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 44'%3E%3Cpath d='M27 22L5 44l-2.1-2.1L22.8 22 2.9 2.1 5 0l22 22z' fill='%23007aff'/%3E%3C/svg%3E");
+}
+
+.cards-page-launcher .cards-page-launcher-nav:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cards-page-launcher .cards-page-launcher-nav:focus-visible {
+  outline: 2px solid var(--cards-page-launcher-accent);
+  outline-offset: -2px;
+}
+
+/* source: 0.5s back to rest, 0.3s ease into hover; scaling and smooth scroll only without reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .cards-page-launcher .cards-page-launcher-list {
+    scroll-behavior: smooth;
+  }
+
+  main .cards-page-launcher .cards-page-launcher-cta {
+    transition: color 0.5s, box-shadow 0.5s, transform 0.5s;
+  }
+
+  main .cards-page-launcher a.cards-page-launcher-cta:hover,
+  main .cards-page-launcher a.cards-page-launcher-cta:focus-visible {
+    transition: color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  }
+}
+
+@media (width >= 640px) {
+  .cards-page-launcher {
+    --cards-page-launcher-per-view: 2;
+  }
+}
+
+@media (width >= 768px) {
+  .cards-page-launcher {
+    --cards-page-launcher-per-view: 3;
+  }
+
+  .cards-page-launcher .cards-page-launcher-prev {
+    left: -18px;
+  }
+
+  .cards-page-launcher .cards-page-launcher-next {
+    right: -18px;
+  }
+}
+
+@media (width >= 1024px) {
+  .cards-page-launcher {
+    --cards-page-launcher-per-view: 4;
+  }
+}

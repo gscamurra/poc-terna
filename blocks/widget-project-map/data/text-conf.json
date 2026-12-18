@@ -1,0 +1,90 @@
+{
+  "it": {
+    "filters": {
+      "title": "Esplora la mappa",
+      "subtitle": null,
+      "projectNameLabel": "Progetti",
+      "projectSearchPlaceholder": "Cerca per nome o parola chiave",
+      "all": "Tutte",
+      "regionLabel": "Regione",
+      "cityLabel": "Città",
+      "typeLabel": "Tipo",
+      "statusLabel": "Stato",
+      "clearSearch": "Cancella ricerca"
+    },
+    "projects": {
+      "noResults": "Nessun progetto trovato con i filtri selezionati",
+      "viewDetails": "Visualizza dettagli"
+    },
+    "markers": {
+      "projectLabel": "Progetto"
+    },
+    "nav": {
+      "listTab": "Lista",
+      "mapTab": "Mappa"
+    },
+    "map": {
+      "mapAriaLabel": "Mappa interattiva dei progetti in Italia",
+      "controlsAriaLabel": "Controlli mappa",
+      "zoomInAriaLabel": "Ingrandisci la mappa",
+      "zoomInLabel": "+",
+      "zoomOutAriaLabel": "Riduci la mappa",
+      "zoomOutLabel": "−",
+      "resetAriaLabel": "Reimposta zoom",
+      "resetLabel": "Reset",
+      "fitAriaLabel": "Adatta alla finestra",
+      "fitLabel": "Adatta",
+      "centerAriaLabel": "Centra mappa",
+      "centerLabel": "Centra",
+      "closeProjectAriaLabel": "Chiudi scheda progetto"
+    },
+    "edit": {
+      "title": "Modifica progetto",
+      "selectHint": "Seleziona un progetto dalla lista a sinistra per iniziare"
+    }
+  },
+  "en": {
+    "filters": {
+      "title": "Explore the map",
+      "subtitle": null,
+      "projectNameLabel": "Projects",
+      "projectSearchPlaceholder": "Search by name or keyword",
+      "all": "All",
+      "regionLabel": "Region",
+      "cityLabel": "City",
+      "typeLabel": "Type",
+      "statusLabel": "Status",
+      "clearSearch": "Clear search"
+    },
+    "projects": {
+      "noResults": "No projects found with the selected filters",
+      "viewDetails": "View details"
+    },
+    "markers": {
+      "projectLabel": "Project"
+    },
+    "nav": {
+      "listTab": "List",
+      "mapTab": "Map"
+    },
+    "map": {
+      "mapAriaLabel": "Interactive map of projects in Italy",
+      "controlsAriaLabel": "Map controls",
+      "zoomInAriaLabel": "Zoom in on the map",
+      "zoomInLabel": "+",
+      "zoomOutAriaLabel": "Zoom out of the map",
+      "zoomOutLabel": "−",
+      "resetAriaLabel": "Reset zoom",
+      "resetLabel": "Reset",
+      "fitAriaLabel": "Fit to view",
+      "fitLabel": "Fit",
+      "centerAriaLabel": "Center map",
+      "centerLabel": "Center",
+      "closeProjectAriaLabel": "Close project card"
+    },
+    "edit": {
+      "title": "Edit project",
+      "selectHint": "Select a project from the list on the left to begin"
+    }
+  }
+}
